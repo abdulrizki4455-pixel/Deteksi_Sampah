@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3faf4">
+  <meta name="description" content="Deteksi sampah organik dan anorganik secara langsung di browser menggunakan YOLO26 dan ONNX Runtime Web.">
+  <title>Deteksi Sampah Organik dan Anorganik</title>
+  <link rel="icon" href="data:,">
+  <!-- Terapkan tema tersimpan lebih awal agar tidak berkedip -->
+  <script>
+    try {
+      var t = localStorage.getItem("theme");
+      if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <!-- ONNX Runtime Web dimuat oleh app.js (jsDelivr, cadangan unpkg). -->
+  <script src="./app.js" defer></script>
+  <script src="./ui-extras.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <!-- Tombol bahasa (ID/ENG) dan tema ditambahkan otomatis oleh ui-extras.js -->
+      <a class="site-title" href="#top">Deteksi Sampah</a>
+      <nav class="site-nav" aria-label="Navigasi">
+        <a href="#deteksi">Deteksi</a>
+        <a href="#statistik">Statistik</a>
+        <a href="#hasil">Hasil</a>
+        <a href="#tentang">Tentang Kami</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <section class="hero">
+      <div class="wrap">
+        <h1>DETEKSI SAMPAH <span class="t-organic">ORGANIK</span> DAN <span class="t-inorganic">ANORGANIK</span></h1>
+        <p class="hero-text">Arahkan kamera ke sampah atau pilih foto dari galeri. Sistem mengenali jenis sampah langsung di browser Anda, tanpa mengunggah gambar ke server.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#deteksi">Mulai Deteksi</a>
+          <a class="btn btn-outline" href="#tentang">Tentang Kami</a>
+        </div>
+        <ul class="highlights">
+          <li><b>2 kelas</b><span>Organik dan anorganik</span></li>
+          <li><b>Kamera &amp; galeri</b><span>Langsung dari browser</span></li>
+          <li><b>Privat</b><span>Diproses di browser Anda</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="wrap">
+
+      <section class="block" id="deteksi" aria-labelledby="t-deteksi">
+        <div class="block-head">
+          <div>
+            <h2 id="t-deteksi">Area Deteksi</h2>
+            <p class="block-sub">Nyalakan kamera atau pilih gambar dari galeri.</p>
+          </div>
+        </div>
+
+        <div class="notice" id="notice" role="status" aria-live="polite">
+          <div class="notice-body">
+            <strong id="status-text">Menyiapkan aplikasi…</strong>
+            <div class="local-help" id="local-help" hidden></div>
+          </div>
+          <button class="btn btn-outline btn-small" id="btn-retry" type="button" hidden>Coba lagi</button>
+          <div class="load-bar" id="load-bar" role="progressbar" aria-label="Progres memuat model" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="load-bar-fill"></span></div>
+        </div>
+
+        <div class="workspace">
+          <section class="card viewer" aria-label="Pratinjau deteksi">
+            <div class="viewer-top">
+              <h3>Cam</h3>
+              <span class="mode-tag" id="preview-mode"><i></i><em>Siaga</em></span>
+            </div>
+
+            <div class="stage" id="stage">
+              <video id="webcam" playsinline muted autoplay aria-label="Pratinjau kamera"></video>
+              <img id="image-preview" alt="Gambar yang dipilih">
+              <canvas id="overlay" aria-hidden="true"></canvas>
+              <div class="empty-state" id="empty-state">
+                <strong>Belum ada gambar</strong>
+                <span>Nyalakan kamera, pilih gambar dari galeri, atau seret gambar ke sini.</span>
+              </div>
+              <div class="drop-hint" id="drop-hint" hidden>Lepaskan gambar untuk dianalisis</div>
+            </div>
+
+            <p class="hint" id="preview-hint">Gambar Anda hanya diproses di browser ini.</p>
+
+            <div class="actions">
+              <button class="btn btn-primary" id="btn-start" type="button" disabled>Nyalakan Kamera</button>
+              <button class="btn btn-outline" id="btn-stop" type="button" disabled>Matikan Kamera</button>
+              <button class="btn btn-outline" id="btn-image" type="button" disabled>Pilih dari Galeri</button>
+              <button class="btn btn-ghost" id="btn-clear" type="button">Bersihkan</button>
+            </div>
+            <input id="image-file" type="file" accept="image/*" hidden>
+          </section>
+
+          <aside class="card settings" aria-label="Pengaturan deteksi">
+            <h3>Pengaturan</h3>
+
+            <div class="field">
+              <div class="range-label"><label for="confidence">Ambang confidence</label><output id="confidence-value" for="confidence">0.25</output></div>
+              <input id="confidence" class="range" type="range" min="0.05" max="0.95" step="0.05" value="0.25">
+              <div class="range-ends"><span>Lebih banyak objek</span><span>Lebih yakin</span></div>
+            </div>
+
+            <!-- Hanya kamera depan. Elemen disembunyikan agar app.js tetap berjalan. -->
+            <select id="camera-select" hidden>
+              <option value="user" selected>Kamera depan</option>
+            </select>
+
+            <dl class="info">
+              <div><dt>Model</dt><dd id="model-state">Memuat…</dd></div>
+              <div><dt>Perangkat</dt><dd id="device-state">—</dd></div>
+              <div><dt>Ukuran input</dt><dd>640 × 640</dd></div>
+              <div><dt>Kelas model</dt><dd>anorganic, organic</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <section class="block" id="statistik" aria-labelledby="t-statistik">
+        <div class="block-head">
+          <div>
+            <h2 id="t-statistik">Statistik Sampah</h2>
+            <p class="block-sub">Jumlah dan komposisi sampah pada gambar atau frame saat ini.</p>
+          </div>
+        </div>
+
+        <div class="stats">
+          <article class="stat">
+            <span class="stat-label">Total deteksi</span>
+            <strong id="stat-total">—</strong>
+            <span class="stat-foot" id="stat-dominant">Belum ada input</span>
+          </article>
+          <article class="stat organic">
+            <span class="stat-label">Sampah organik</span>
+            <strong id="stat-organic">—</strong>
+            <span class="stat-foot" id="stat-organic-conf">Rata-rata confidence —</span>
+          </article>
+          <article class="stat inorganic">
+            <span class="stat-label">Sampah anorganik</span>
+            <strong id="stat-inorganic">—</strong>
+            <span class="stat-foot" id="stat-inorganic-conf">Rata-rata confidence —</span>
+          </article>
+          <article class="stat">
+            <span class="stat-label">Rata-rata confidence</span>
+            <strong id="stat-avg">—</strong>
+            <span class="stat-foot">Semua deteksi</span>
+          </article>
+        </div>
+
+        <div class="card ratio">
+          <div class="ratio-top">
+            <h3>Komposisi sampah</h3>
+            <span class="ratio-text">
+              <span><i class="key organic"></i>Organik <b id="ratio-organic-text">0%</b></span>
+              <span><i class="key inorganic"></i>Anorganik <b id="ratio-inorganic-text">0%</b></span>
+            </span>
+          </div>
+          <div class="ratio-bar" role="img" aria-label="Perbandingan sampah organik dan anorganik">
+            <span class="seg organic" id="ratio-organic" style="width:0%"></span>
+            <span class="seg inorganic" id="ratio-inorganic" style="width:0%"></span>
+          </div>
+        </div>
+
+        <div class="metrics">
+          <div class="metric"><span>Waktu inferensi</span><b><span id="metric-inference">—</span> ms</b></div>
+          <div class="metric"><span>Kecepatan (kamera)</span><b><span id="metric-fps">—</span> FPS</b></div>
+          <div class="metric"><span>Ukuran sumber</span><b id="metric-size">—</b></div>
+        </div>
+      </section>
+
+      <section class="block" id="hasil" aria-labelledby="t-hasil">
+        <div class="block-head">
+          <div>
+            <h2 id="t-hasil">Hasil Deteksi</h2>
+            <p class="block-sub">Daftar objek terdeteksi, diurutkan dari confidence tertinggi.</p>
+          </div>
+          <span class="count" id="result-count" aria-label="Jumlah deteksi">0</span>
+        </div>
+        <div class="card table-card">
+          <div class="table-scroll">
+            <table class="results">
+              <thead>
+                <tr><th>No</th><th>Jenis sampah</th><th>Kelas model</th><th>Confidence</th><th>Ukuran kotak</th></tr>
+              </thead>
+              <tbody id="result-body" aria-live="polite">
+                <tr><td colspan="5" class="empty-row">Nyalakan kamera atau pilih gambar untuk melihat hasil.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note" id="result-note" hidden></p>
+        </div>
+      </section>
+
+      <section class="block" id="tentang" aria-labelledby="t-tentang">
+        <div class="block-head">
+          <div>
+            <h2 id="t-tentang">Tentang Kami</h2>
+            <p class="block-sub">Aplikasi ini dibuat oleh <strong>Kelompok Gengster</strong> · <strong>XI RPL 2</strong>.</p>
+          </div>
+        </div>
+
+        <div class="card about">
+          <p>Proyek ini mendeteksi sampah organik dan anorganik secara langsung dari kamera atau foto galeri. Model YOLO26 dijalankan di browser memakai ONNX Runtime Web, sehingga gambar tidak pernah dikirim ke server.</p>
+        </div>
+
+        <ul class="team" aria-label="Anggota Kelompok Gengster, XI RPL 2">
+          <li class="member"><span class="avatar" aria-hidden="true">RJ</span><strong>Rizki Jaelani</strong><small>Anggota · XI RPL 2</small></li>
+          <li class="member"><span class="avatar" aria-hidden="true">RH</span><strong>Rafa Hilmar</strong><small>Anggota · XI RPL 2</small></li>
+          <li class="member"><span class="avatar" aria-hidden="true">A</span><strong>Alfiansyah</strong><small>Anggota · XI RPL 2</small></li>
+          <li class="member"><span class="avatar" aria-hidden="true">AR</span><strong>Abdul Rizki</strong><small>Anggota · XI RPL 2</small></li>
+          <li class="member"><span class="avatar" aria-hidden="true">RD</span><strong>Reyhan Dwi Adrian</strong><small>Anggota · XI RPL 2</small></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>Dibuat oleh Kelompok Gengster · XI RPL 2 · Deteksi Sampah Organik dan Anorganik</span>
+      <span>Seluruh proses berjalan di browser Anda.</span>
+    </div>
+  </footer>
+
+  <noscript>Aplikasi ini membutuhkan JavaScript untuk mendeteksi sampah.</noscript>
+</body>
+</html>
