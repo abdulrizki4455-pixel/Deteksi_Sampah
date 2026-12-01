@@ -1,299 +1,29 @@
+<a id="top"></a>
+
 <div align="center">
 
-# YOLO26 Studio
+# Deteksi Sampah Organik dan Anorganik
 
-**A browser-based YOLO26 development starter — build, test, and share computer-vision projects.**
-
+**Waste Detection · Organic & Inorganic — AI di browser dengan YOLO26 dan ONNX Runtime Web**
 
 <p>
   <img alt="YOLO26" src="https://img.shields.io/badge/YOLO26-Computer%20Vision-111827?style=flat-square">
   <img alt="ONNX" src="https://img.shields.io/badge/Model-ONNX-00599C?style=flat-square">
-  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-ES%20Modules-F7DF1E?style=flat-square&logo=javascript&logoColor=111827">
+  <img alt="ONNX Runtime Web" src="https://img.shields.io/badge/Runtime-ONNX%20Runtime%20Web-005CED?style=flat-square">
+  <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=flat-square&logo=javascript&logoColor=111827">
   <img alt="WebGPU" src="https://img.shields.io/badge/Acceleration-WebGPU-7C3AED?style=flat-square">
   <img alt="WebAssembly" src="https://img.shields.io/badge/Fallback-WebAssembly-654FF0?style=flat-square&logo=webassembly&logoColor=white">
   <img alt="GitHub Pages" src="https://img.shields.io/badge/Hosting-GitHub%20Pages-222222?style=flat-square&logo=githubpages&logoColor=white">
-  <img alt="License AGPL-3.0" src="https://img.shields.io/badge/License-AGPL--3.0-blue?style=flat-square">
 </p>
 
-<p><em>Static site · Client-side inference · Responsive UI · No application backend</em></p>
+<p><em>Situs statis · Inferensi di sisi klien · UI responsif · ID/ENG · Tema gelap/terang · Tanpa backend</em></p>
 
 </div>
+
 <p align="center">
-  <a href="#english"><img alt="Read in English" src="https://img.shields.io/badge/READ-ENGLISH-2563EB?style=for-the-badge&logo=readthedocs&logoColor=white"></a>
   <a href="#bahasa-indonesia"><img alt="Baca dalam Bahasa Indonesia" src="https://img.shields.io/badge/BACA-BAHASA%20INDONESIA-DC2626?style=for-the-badge&logo=readthedocs&logoColor=white"></a>
+  <a href="#english"><img alt="Read in English" src="https://img.shields.io/badge/READ-ENGLISH-2563EB?style=for-the-badge&logo=readthedocs&logoColor=white"></a>
 </p>
-
----
-
-<a id="english"></a>
-
-## 🇬🇧 English
-
----
-
-## What is YOLO26 Studio?
-
-YOLO26 Studio is a starter project for learning and building browser-based computer-vision applications with **Ultralytics YOLO26**. It provides a ready-to-customize interface, an ONNX model loading workflow, webcam inference, and image testing.
-
-Inference runs in the visitor's browser. This project does not require a Python server, an API endpoint, or a dedicated inference backend. The browser downloads the model and runtime assets, then processes the selected camera frames or images locally.
-
-> **Who is this for?** Students, educators, and developers who want a practical starting point for experimenting with object detection and extending it into their own computer-vision projects.
-
-## Technology stack
-
-| Technology | What it does in this project |
-|---|---|
-| [Ultralytics YOLO26](https://docs.ultralytics.com/models/yolo26/) | Computer-vision model family used for inference |
-| [`@ultralytics/yolo`](https://github.com/ultralytics/inference/tree/main/web) | Browser API for loading models, running predictions, and drawing annotations |
-| [ONNX](https://onnx.ai/) | Model format loaded by the browser inference runtime |
-| WebGPU | Hardware-accelerated inference when supported by the browser and device |
-| WebAssembly (WASM) / CPU | Compatibility fallback when WebGPU is unavailable |
-| HTML, CSS, JavaScript | Application structure, styling, and interaction |
-| GitHub Pages + GitHub Actions | Static hosting and automatic deployment |
-
-## Features
-
-| Feature | Description |
-|---|---|
-| Webcam inference | Run predictions on a live camera stream |
-| Camera selection | Choose the front or back camera on supported devices |
-| Image testing | Select an image from your device and run one prediction |
-| ONNX model picker | Load a different `.onnx` file for the current browser session |
-| Confidence threshold | Adjust the minimum confidence used for predictions |
-| Visual annotations | Draw bounding boxes, class names, and confidence scores |
-| Detection panel | Review detected classes and their confidence values |
-| Performance indicators | Show inference time and approximate live FPS |
-| Responsive interface | Adapt the workspace to desktop, tablet, and mobile screens |
-| Static deployment | Publish the project with GitHub Pages and the included Actions workflow |
-
-The current interface is primarily arranged around **object detection**. The browser library supports additional Ultralytics tasks, but task-specific result panels or visualizations may need extra UI code.
-
----
-
-## Getting started
-
-### 1. Create your own repository
-
-There are two common ways to start. Choose the one that matches how you plan to work:
-
-| Method | Use it when… | Steps |
-|---|---|---|
-| **Use this template** (recommended for assignments) | You want an independent project based on this starter | Open the repository on GitHub → select **Use this template** → **Create a new repository** → choose your repository name and owner |
-| **Fork** | You want a copy linked to the original repository, or you may contribute improvements back | Open the repository on GitHub → select **Fork** → choose your account and create the fork |
-
-After creating the repository, clone **your own repository** to your computer:
-
-```bash
-git clone https://github.com/<your-username>/<your-repository>.git
-cd <your-repository>
-```
-
-Replace the placeholders with your GitHub username and repository name. You can also edit files directly in the GitHub web interface, but a local clone is more convenient for development.
-
-### 2. Add the YOLO26 ONNX model
-
-The application expects the default model at this path:
-
-```text
-models/yolo26n.onnx
-```
-
-Create the `models/` directory if it does not exist, then place the model inside it.
-
-**Community-hosted download:** [YOLO26n ONNX — download model](https://huggingface.co/prithivMLmods/YOLO26-ONNX/resolve/main/yolo26n/yolo26n.onnx)
-
-The link points to a community-hosted copy, not a download hosted on the official Ultralytics domain. Check its source and checksum before using or redistributing it. The SHA-256 value published for this mirror is:
-
-```text
-00e2d1062178fca312fee35cf5fc9b9c783b3e5c9675d48b84929f69ee391807
-```
-
-Verify the downloaded file if you use this mirror:
-
-```bash
-sha256sum models/yolo26n.onnx
-```
-
-On Windows PowerShell or Command Prompt:
-
-```powershell
-certutil -hashfile models/yolo26n.onnx SHA256
-```
-
-The expected filename is **`yolo26n.onnx`**. The `n` means *nano*, the lightweight model size. Ultralytics also provides `s`, `m`, `l`, and `x` model sizes. A different size or task variant may need more memory and can have different performance characteristics.
-
-<details>
-<summary><strong>Prefer to export the model yourself?</strong></summary>
-
-This is the reproducible option: download/use the official YOLO26n checkpoint and export it with Ultralytics.
-
-Install or upgrade the Python package:
-
-```bash
-python -m pip install --upgrade ultralytics
-```
-
-Export the checkpoint:
-
-```python
-from ultralytics import YOLO
-
-model = YOLO("yolo26n.pt")
-model.export(format="onnx")
-```
-
-Move the generated `yolo26n.onnx` file into the repository's `models/` directory. For the current browser inference package, use a compatible Ultralytics export; its documentation specifies **Ultralytics 8.4.142 or newer** for metadata expected by the browser runtime.
-
-Official references:
-
-- [YOLO26 model documentation](https://docs.ultralytics.com/models/yolo26/)
-- [ONNX export documentation](https://docs.ultralytics.com/integrations/onnx)
-- [Ultralytics browser inference documentation](https://github.com/ultralytics/inference/tree/main/web)
-
-</details>
-
-### 3. Run the project locally
-
-Camera access requires a secure context: use **`localhost`** or **HTTPS**. Opening `index.html` directly with a `file://` URL may prevent the browser from granting camera access or loading modules correctly.
-
-With Python installed, run this from the project directory:
-
-```bash
-python -m http.server 8000
-```
-
-Open the local address in your browser:
-
-<http://localhost:8000>
-
-You can also use a local development server extension in your code editor, such as Live Server in Visual Studio Code.
-
-### 4. Publish with GitHub Pages
-
-The repository already includes this workflow:
-
-```text
-.github/workflows/pages.yml
-```
-
-Follow these steps in **your own repository**:
-
-1. Make sure `models/yolo26n.onnx` is present and the project files are committed.
-2. Push your changes to the `main` branch.
-3. Open **Settings → Pages**.
-4. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-5. Open the **Actions** tab and check the **Deploy static site to GitHub Pages** workflow.
-6. When the deployment succeeds, open the Pages URL shown in the workflow summary or in **Settings → Pages**.
-
-Your site URL will usually look like this:
-
-```text
-https://<your-username>.github.io/<your-repository>/
-```
-
-This is a static website. You do not need to configure a Python, Node.js, or other application server for deployment. The GitHub Actions workflow uploads the repository files as a Pages artifact and deploys them.
-
----
-
-## Project structure
-
-```text
-.
-├── .github/
-│   └── workflows/
-│       └── pages.yml       # GitHub Pages deployment workflow
-├── models/
-│   ├── .gitkeep            # Keeps this folder in Git
-│   └── yolo26n.onnx        # Add the model here
-├── app.js                  # Model loading, inference, and UI logic
-├── index.html              # Application markup and import map
-├── style.css               # Responsive layout and visual styles
-├── LICENSE                 # GNU Affero General Public License v3.0
-└── README.md               # Bilingual documentation (English + Indonesian)
-```
-
-## Customize the starter
-
-The main settings are near the top of `app.js`:
-
-```js
-const CONFIG = Object.freeze({
-  defaultModelPath: "models/yolo26n.onnx",
-  defaultConfidence: 0.25,
-  annotation: {
-    lineWidth: 3,
-    font: "600 14px Manrope, sans-serif",
-    labels: true,
-    keypoints: true,
-  },
-});
-```
-
-| You want to change… | Start here |
-|---|---|
-| Default model filename or folder | `CONFIG.defaultModelPath` in `app.js` |
-| Initial confidence threshold | `CONFIG.defaultConfidence` in `app.js` |
-| Box and label appearance | `CONFIG.annotation` in `app.js` |
-| Colors, spacing, and responsive layout | `style.css` |
-| Page title, headings, and interface text | `index.html` |
-| Detection list and displayed results | `updateDetections()` in `app.js` |
-
-You can also load a different ONNX file from the interface. That file is used for the current browser session; it does not replace the repository's default model.
-
-## Notes on browser support, privacy, and performance
-
-- Use a modern browser with JavaScript modules enabled.
-- Camera access requires permission from the user and a secure context (`https://` or `http://localhost`).
-- WebGPU availability depends on browser support, device hardware, drivers, and operating-system configuration. The inference package uses automatic device selection and can fall back to CPU/WASM.
-- Performance varies with the device, browser, model size, and input resolution. Start with YOLO26n when testing on student laptops or mobile devices.
-- The app does not send camera frames or selected images to an application backend. Inference runs in the browser. The browser still downloads the model and third-party runtime assets from the configured repository/CDN sources.
-- The `@ultralytics/yolo` package is imported from `esm.sh`. The ONNX Runtime Web assets are also fetched on first use and may be cached by the browser. An internet connection is therefore needed unless you configure and self-host all required assets.
-- Host the ONNX file in this repository or another CORS-enabled location. GitHub release asset URLs do not provide the CORS headers needed for browser-side model loading.
-- Keep the model path relative (for example, `models/yolo26n.onnx`). This works for GitHub Pages project sites that live below `/<repository>/`.
-
-## Troubleshooting
-
-| Problem | Things to check |
-|---|---|
-| Model cannot be loaded / `404` | Confirm the file is named `yolo26n.onnx`, is inside `models/`, and has been pushed to GitHub. Check capitalization: paths are case-sensitive on GitHub Pages. |
-| The model loads locally but not on Pages | Check that `defaultModelPath` is relative and that the model file is included in the deployed repository. |
-| Browser says camera access is unavailable | Open the site over HTTPS or `localhost`, allow camera permission, and check that another app is not using the camera. |
-| WebGPU is unavailable | This can be normal on some browsers/devices. Automatic mode should use the CPU/WASM fallback; performance may be lower. |
-| The page is blank or the module fails | Check the browser developer console and internet connection. The page loads the inference package from `esm.sh`. |
-| Predictions are slow | Try YOLO26n, close other intensive browser tabs, and test a smaller image or a device with WebGPU support. |
-| Custom ONNX file fails | Confirm it is a compatible Ultralytics ONNX export and includes the metadata expected by the browser inference package. |
-
-## Suggested student exercises
-
-1. Change the default confidence threshold and compare how the number of detections changes.
-2. Test the same image with two different YOLO26 model sizes and compare latency and detection quality.
-3. Train a custom model, export it to ONNX, and load it through the model picker.
-4. Customize the interface and add a project name, description, and attribution.
-5. Extend `updateDetections()` to display a task-specific output such as segmentation masks, pose keypoints, or oriented bounding boxes.
-
-## License and third-party components
-
-This repository is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)**. See [`LICENSE`](./LICENSE) for the complete license text.
-
-The project uses the Ultralytics YOLO ecosystem. Ultralytics states that its YOLO code and trained models are offered under AGPL-3.0 by default, with an Enterprise license for use cases that need different terms. When using Ultralytics code or models, review the upstream licensing requirements and make sure the complete project is licensed and distributed accordingly. Do not assume that the community-hosted ONNX mirror changes the model's original license.
-
-Third-party components and services retain their own licenses and terms:
-
-- [Ultralytics licensing](https://www.ultralytics.com/license)
-- [Ultralytics browser inference package](https://github.com/ultralytics/inference/tree/main/web)
-- [ONNX](https://onnx.ai/)
-- [Google Fonts](https://fonts.google.com/) — Manrope and DM Mono
-
-This documentation is provided for educational purposes and is not legal advice. If you plan to use the project in a commercial or closed-source product, review the relevant licenses and obtain professional advice where appropriate.
----
-
-<div align="center">
-
-**Made for learning, experimenting, and building with computer vision.**
-
-[🇮🇩 Baca dalam Bahasa Indonesia](#bahasa-indonesia) · [Back to top](#yolo26-studio)
-
-</div>
 
 ---
 
@@ -301,271 +31,414 @@ This documentation is provided for educational purposes and is not legal advice.
 
 ## 🇮🇩 Bahasa Indonesia
 
-[🇬🇧 Read in English](#english) · [Kembali ke atas](#yolo26-studio)
+[🇬🇧 Read in English](#english) · [Kembali ke atas](#top)
 
 ---
 
-## Apa itu YOLO26 Studio?
+## Apa itu Deteksi Sampah Organik dan Anorganik?
 
-YOLO26 Studio adalah proyek awal (*starter project*) untuk mempelajari dan membangun aplikasi computer vision berbasis browser menggunakan **Ultralytics YOLO26**. Template ini menyediakan antarmuka yang dapat dikustomisasi, alur pemuatan model ONNX, inferensi webcam, dan pengujian gambar.
+Website ini mendeteksi **sampah organik** dan **sampah anorganik** secara langsung dari kamera atau foto galeri. Model **Ultralytics YOLO26** (`best.onnx`) dijalankan di browser memakai **ONNX Runtime Web**, sehingga gambar tidak pernah dikirim ke server. Hasilnya ditampilkan sebagai kotak deteksi, statistik, komposisi sampah, dan tabel hasil.
 
-Inferensi dijalankan langsung di browser pengguna. Proyek ini tidak memerlukan server Python, endpoint API, maupun backend inferensi khusus. Browser mengunduh model dan aset runtime, kemudian memproses frame kamera atau gambar yang dipilih secara lokal.
+Proyek ini tidak memerlukan server Python, endpoint API, atau backend inferensi. Browser mengunduh model dan aset runtime, lalu memproses frame kamera atau gambar secara lokal.
 
-> **Untuk siapa template ini?** Siswa, pengajar, dan developer yang membutuhkan fondasi praktis untuk bereksperimen dengan object detection dan mengembangkannya menjadi proyek computer vision sendiri.
+> **Dibuat oleh Kelompok Gengster · XI RPL 2** sebagai proyek sekolah bertema *Eco Technology / Green AI*.
 
 ## Teknologi yang digunakan
 
 | Teknologi | Peran dalam proyek |
 |---|---|
-| [Ultralytics YOLO26](https://docs.ultralytics.com/models/yolo26/) | Keluarga model computer vision untuk inferensi |
-| [`@ultralytics/yolo`](https://github.com/ultralytics/inference/tree/main/web) | API browser untuk memuat model, menjalankan prediksi, dan menggambar anotasi |
-| [ONNX](https://onnx.ai/) | Format model yang dimuat oleh runtime inferensi browser |
+| [Ultralytics YOLO26](https://docs.ultralytics.com/models/yolo26/) | Model deteksi objek untuk mengenali sampah |
+| [ONNX](https://onnx.ai/) | Format model (`best.onnx`) yang dimuat di browser |
+| [ONNX Runtime Web](https://onnxruntime.ai/) | Menjalankan model langsung di browser (dimuat dari CDN jsDelivr, cadangan unpkg) |
 | WebGPU | Akselerasi perangkat keras jika didukung browser dan perangkat |
-| WebAssembly (WASM) / CPU | Jalur fallback jika WebGPU tidak tersedia |
-| HTML, CSS, JavaScript | Struktur aplikasi, styling, dan interaksi |
-| GitHub Pages + GitHub Actions | Hosting statis dan deployment otomatis |
+| WebAssembly (WASM) / CPU | Jalur cadangan jika WebGPU tidak tersedia |
+| HTML, CSS, JavaScript (vanilla) | Struktur, tampilan, dan logika aplikasi tanpa framework |
+| GitHub Pages | Hosting statis |
 
 ## Fitur
 
 | Fitur | Deskripsi |
 |---|---|
-| Inferensi webcam | Menjalankan prediksi dari aliran kamera secara langsung |
-| Pemilihan kamera | Memilih kamera depan atau belakang pada perangkat yang mendukung |
-| Pengujian gambar | Memilih gambar dari perangkat dan menjalankan satu prediksi |
-| Pemilih model ONNX | Memuat file `.onnx` lain untuk sesi browser saat ini |
-| Confidence threshold | Mengatur nilai minimum confidence untuk prediksi |
-| Anotasi visual | Menggambar bounding box, nama kelas, dan nilai confidence |
-| Panel deteksi | Melihat kelas yang terdeteksi beserta nilai confidence |
-| Indikator performa | Menampilkan waktu inferensi dan perkiraan FPS secara langsung |
-| Antarmuka responsif | Menyesuaikan tampilan untuk desktop, tablet, dan ponsel |
-| Deployment statis | Mempublikasikan proyek menggunakan GitHub Pages dan workflow Actions |
+| Deteksi kamera langsung | Menjalankan deteksi pada aliran kamera depan, dengan indikator **LIVE** |
+| Deteksi dari galeri | Memilih gambar dari perangkat atau menyeret dan melepas gambar ke area pratinjau |
+| Ambang confidence | Slider untuk mengatur confidence minimum; pada gambar, hasil diperbarui tanpa menjalankan model ulang |
+| Kotak deteksi | Bounding box, nama kelas, dan nilai confidence (hijau = organik, oranye = anorganik) |
+| Statistik | Total deteksi, jumlah organik/anorganik, rata-rata confidence, dan diagram komposisi |
+| Metrik performa | Waktu inferensi (ms), kecepatan kamera (FPS), dan ukuran sumber |
+| Tabel hasil | Diurutkan dari confidence tertinggi, dengan kelas model dan ukuran kotak |
+| **Dua bahasa (ID / ENG)** | Tombol di kiri atas navbar; seluruh teks berubah dan pilihan tersimpan di `localStorage` (default: Indonesia) |
+| **Tema gelap / terang** | Tombol di kanan navbar; pilihan tersimpan, awalnya mengikuti pengaturan perangkat |
+| Antarmuka responsif | Menyesuaikan laptop, tablet, dan HP; navbar sticky |
 
-Antarmuka saat ini terutama dirancang untuk **object detection**. Library browser mendukung tugas Ultralytics lainnya, tetapi panel hasil atau visualisasi khusus perlu ditambahkan pada UI.
+## Kontrak model
+
+Aplikasi ini memuat `best.onnx` dengan ketentuan berikut. Model lain harus mengikuti format yang sama.
+
+| Item | Nilai |
+|---|---|
+| Input | `images` · `float32` · `[1, 3, 640, 640]` · RGB, 0–1, NCHW, letterbox (padding 114) |
+| Output | `output0` · `float32` · `[1, 6, 8400]` (4 nilai kotak `cx, cy, w, h` + 2 skor kelas) |
+| NMS | Tidak ada di dalam model; dilakukan di `app.js` (IoU 0,45) |
+| Kelas | `0 = anorganic`, `1 = organic` (urutan **tidak boleh** diubah) |
 
 ---
 
 ## Memulai proyek
 
-### 1. Buat repository milik Anda
+### 1. Siapkan file
 
-Ada dua cara umum untuk memulai. Pilih sesuai kebutuhan pengerjaan:
-
-| Metode | Gunakan ketika… | Langkah |
-|---|---|---|
-| **Use this template** (disarankan untuk tugas) | Anda ingin proyek mandiri yang menggunakan template ini sebagai dasar | Buka repository di GitHub → pilih **Use this template** → **Create a new repository** → tentukan nama repository dan pemiliknya |
-| **Fork** | Anda ingin salinan yang terhubung ke repository asli, atau mungkin mengirimkan kontribusi kembali | Buka repository di GitHub → pilih **Fork** → pilih akun Anda dan buat fork |
-
-Setelah repository dibuat, clone **repository milik Anda sendiri** ke komputer:
-
-```bash
-git clone https://github.com/<username-anda>/<nama-repository>.git
-cd <nama-repository>
-```
-
-Ganti placeholder dengan username GitHub dan nama repository Anda. Anda juga dapat mengedit file langsung melalui antarmuka web GitHub, tetapi clone lokal biasanya lebih nyaman untuk pengembangan.
-
-### 2. Tambahkan model YOLO26 ONNX
-
-Aplikasi mengharapkan model default berada pada lokasi berikut:
+Letakkan file berikut dalam **satu folder**:
 
 ```text
-models/yolo26n.onnx
+.
+├── index.html      # Markup aplikasi
+├── style.css       # Tampilan, responsif, tema gelap/terang
+├── app.js          # Bahasa, tema, deteksi YOLO26 + ONNX Runtime Web
+├── best.onnx       # Model deteksi sampah
+└── README.md       # Dokumentasi (Indonesia + English)
 ```
 
-Buat folder `models/` jika belum tersedia, lalu letakkan file model di dalamnya.
+> **Catatan ukuran model:** `best.onnx` berukuran besar. Unggah lewat Git atau GitHub Desktop (batas 100 MB per file). Jika Anda mengunggah lewat browser GitHub (batas 25 MB per file), potong model menjadi `best-part1.bin`, `best-part2.bin`, dan seterusnya. `app.js` otomatis menggabungkannya kembali jika `best.onnx` tidak ditemukan.
 
-**Unduh dari mirror komunitas:** [YOLO26n ONNX — unduh model](https://huggingface.co/prithivMLmods/YOLO26-ONNX/resolve/main/yolo26n/yolo26n.onnx)
+### 2. Jalankan di komputer lokal
 
-Tautan tersebut mengarah ke salinan yang di-host oleh komunitas, bukan file yang di-host pada domain resmi Ultralytics. Periksa sumber dan checksum sebelum menggunakan atau mendistribusikan ulang file. Nilai SHA-256 yang dipublikasikan untuk mirror ini adalah:
+Akses kamera dan pemuatan model membutuhkan **`localhost` atau HTTPS**. Jangan membuka `index.html` langsung lewat `file://`.
 
-```text
-00e2d1062178fca312fee35cf5fc9b9c783b3e5c9675d48b84929f69ee391807
-```
-
-Verifikasi file yang diunduh jika Anda menggunakan mirror tersebut:
-
-```bash
-sha256sum models/yolo26n.onnx
-```
-
-Di Windows PowerShell atau Command Prompt:
-
-```powershell
-certutil -hashfile models/yolo26n.onnx SHA256
-```
-
-Nama file yang diharapkan adalah **`yolo26n.onnx`**. Huruf `n` berarti *nano*, yaitu ukuran model yang ringan. Ultralytics juga menyediakan ukuran `s`, `m`, `l`, dan `x`. Ukuran atau varian task lain mungkin membutuhkan memori lebih besar dan memiliki karakteristik performa yang berbeda.
-
-<details>
-<summary><strong>Ingin mengekspor model sendiri?</strong></summary>
-
-Ini adalah cara yang lebih mudah direproduksi: gunakan checkpoint YOLO26n resmi dan ekspor dengan Ultralytics.
-
-Instal atau perbarui package Python:
-
-```bash
-python -m pip install --upgrade ultralytics
-```
-
-Ekspor checkpoint:
-
-```python
-from ultralytics import YOLO
-
-model = YOLO("yolo26n.pt")
-model.export(format="onnx")
-```
-
-Pindahkan file `yolo26n.onnx` yang dihasilkan ke folder `models/` pada repository. Untuk package inferensi browser saat ini, gunakan hasil ekspor Ultralytics yang kompatibel; dokumentasinya menyebutkan **Ultralytics 8.4.142 atau lebih baru** untuk metadata yang dibutuhkan runtime browser.
-
-Referensi resmi:
-
-- [Dokumentasi model YOLO26](https://docs.ultralytics.com/models/yolo26/)
-- [Dokumentasi ekspor ONNX](https://docs.ultralytics.com/integrations/onnx)
-- [Dokumentasi inferensi browser Ultralytics](https://github.com/ultralytics/inference/tree/main/web)
-
-</details>
-
-### 3. Jalankan proyek di komputer lokal
-
-Akses kamera membutuhkan konteks aman: gunakan **`localhost`** atau **HTTPS**. Membuka `index.html` secara langsung melalui URL `file://` dapat membuat browser menolak akses kamera atau gagal memuat module dengan benar.
-
-Jika Python sudah terpasang, jalankan perintah berikut dari folder proyek:
+Dengan Python:
 
 ```bash
 python -m http.server 8000
 ```
 
-Buka alamat lokal ini di browser:
+Lalu buka <http://localhost:8000>.
 
-<http://localhost:8000>
+Atau gunakan ekstensi **Live Server** di VS Code: klik kanan `index.html` → **Open with Live Server**.
 
-Anda juga dapat menggunakan ekstensi local development server pada editor kode, misalnya Live Server di Visual Studio Code.
+### 3. Publikasikan dengan GitHub Pages
 
-### 4. Publikasikan menggunakan GitHub Pages
-
-Repository ini sudah memiliki workflow berikut:
-
-```text
-.github/workflows/pages.yml
-```
-
-Ikuti langkah berikut pada **repository milik Anda**:
-
-1. Pastikan `models/yolo26n.onnx` tersedia dan semua file proyek sudah di-commit.
-2. Push perubahan ke branch `main`.
-3. Buka **Settings → Pages**.
-4. Pada bagian **Build and deployment**, atur **Source** menjadi **GitHub Actions**.
-5. Buka tab **Actions** dan periksa workflow **Deploy static site to GitHub Pages**.
-6. Setelah deployment berhasil, buka URL Pages yang ditampilkan pada ringkasan workflow atau **Settings → Pages**.
-
-URL situs biasanya berbentuk seperti ini:
+1. Buat repository di GitHub, lalu unggah `index.html`, `style.css`, `app.js`, dan model (`best.onnx` atau potongan `best-partN.bin`).
+2. Buka **Settings → Pages**.
+3. Pada **Build and deployment**, pilih **Deploy from a branch**, lalu branch **main** dan folder **/ (root)**.
+4. Tunggu proses selesai, lalu buka:
 
 ```text
 https://<username-anda>.github.io/<nama-repository>/
 ```
 
-Ini adalah website statis. Anda tidak perlu mengatur server aplikasi Python, Node.js, atau server lainnya untuk deployment. Workflow GitHub Actions akan mengunggah file repository sebagai artifact Pages lalu melakukan deployment.
+Nama file bersifat **case-sensitive** di GitHub Pages: gunakan huruf kecil semua (`best.onnx`).
 
 ---
 
-## Struktur proyek
+## Cara menggunakan
 
-```text
-.
-├── .github/
-│   └── workflows/
-│       └── pages.yml       # Workflow deployment GitHub Pages
-├── models/
-│   ├── .gitkeep            # Menjaga folder ini tetap ada di Git
-│   └── yolo26n.onnx        # Letakkan model di sini
-├── app.js                  # Pemuatan model, inferensi, dan logika UI
-├── index.html              # Markup aplikasi dan import map
-├── style.css               # Layout responsif dan gaya visual
-├── LICENSE                 # GNU Affero General Public License v3.0
-└── README.md               # Dokumentasi bilingual (English + Bahasa Indonesia)
-```
+1. Tunggu status model berubah menjadi **Siap**.
+2. Tekan **Nyalakan Kamera** dan izinkan akses kamera, atau tekan **Pilih dari Galeri** (juga bisa seret gambar ke area pratinjau).
+3. Atur **Ambang confidence** bila perlu.
+4. Lihat kotak deteksi pada gambar, angka di bagian **Statistik**, dan daftar di bagian **Hasil Deteksi**.
+5. Tekan **Matikan Kamera** atau **Bersihkan** untuk mengakhiri atau mengosongkan tampilan.
+6. Ganti bahasa dengan tombol **ID / ENG** dan tema dengan tombol bulan/matahari di navbar.
 
-## Kustomisasi template
+## Kustomisasi
 
 Pengaturan utama berada di bagian atas `app.js`:
 
 ```js
 const CONFIG = Object.freeze({
-  defaultModelPath: "models/yolo26n.onnx",
+  modelUrl: "./best.onnx",
+  inputSize: 640,
   defaultConfidence: 0.25,
-  annotation: {
-    lineWidth: 3,
-    font: "600 14px Manrope, sans-serif",
-    labels: true,
-    keypoints: true,
-  },
+  iouThreshold: 0.45,
+  classes: [
+    { id: 0, modelName: "anorganic", label: "Anorganik", group: "inorganic", color: "#ea580c" },
+    { id: 1, modelName: "organic",   label: "Organik",   group: "organic",   color: "#16a34a" },
+  ],
 });
 ```
 
 | Yang ingin diubah | Mulai dari sini |
 |---|---|
-| Nama atau folder model default | `CONFIG.defaultModelPath` di `app.js` |
-| Confidence threshold awal | `CONFIG.defaultConfidence` di `app.js` |
-| Tampilan box dan label | `CONFIG.annotation` di `app.js` |
-| Warna, jarak, dan layout responsif | `style.css` |
-| Judul halaman, heading, dan teks UI | `index.html` |
-| Daftar deteksi dan hasil yang ditampilkan | `updateDetections()` di `app.js` |
+| Lokasi atau nama model | `CONFIG.modelUrl` di `app.js` |
+| Confidence awal dan batas tumpang tindih (IoU) | `CONFIG.defaultConfidence` dan `CONFIG.iouThreshold` |
+| Nama dan warna kelas | `CONFIG.classes` (jangan ubah urutan `id`) |
+| Terjemahan English | kamus `EN` di bagian awal `app.js` |
+| Warna, jarak, dan tata letak | `style.css` (variabel warna tema gelap ada di akhir file) |
+| Teks halaman dan nama anggota | `index.html` |
 
-Anda juga dapat memuat file ONNX lain melalui antarmuka. File tersebut hanya digunakan untuk sesi browser saat ini dan tidak menggantikan model default di repository.
+## Melatih atau mengganti model
 
-## Catatan kompatibilitas browser, privasi, dan performa
+Akurasi bergantung pada kualitas dan jumlah data latih. Gunakan dataset berlabel **2 kelas** dengan urutan `0 = anorganic`, `1 = organic`, lalu ekspor dengan `end2end=False` agar output berbentuk `[1, 6, 8400]`:
 
-- Gunakan browser modern yang mendukung JavaScript modules.
+```python
+from ultralytics import YOLO
+
+model = YOLO("runs/sampah/weights/best.pt")
+model.export(format="onnx", imgsz=640, end2end=False, nms=False, dynamic=False, simplify=True)
+```
+
+Ganti `best.onnx` lama dengan hasil ekspor. Tidak ada kode yang perlu diubah selama format di bagian [Kontrak model](#kontrak-model) terpenuhi. Contoh skrip pelatihan lengkap ada di `latih_best_onnx.py` (opsional).
+
+## Catatan kompatibilitas, privasi, dan performa
+
+- Gunakan browser modern (Chrome, Edge, atau sejenisnya).
 - Akses kamera memerlukan izin pengguna dan konteks aman (`https://` atau `http://localhost`).
-- Ketersediaan WebGPU bergantung pada browser, perangkat keras, driver, dan sistem operasi. Package inferensi menggunakan pemilihan perangkat otomatis dan dapat beralih ke CPU/WASM.
-- Performa dipengaruhi perangkat, browser, ukuran model, dan resolusi input. Mulailah dengan YOLO26n saat menguji pada laptop siswa atau perangkat mobile.
-- Aplikasi tidak mengirim frame kamera atau gambar yang dipilih ke backend aplikasi. Inferensi berjalan di browser. Namun, browser tetap mengunduh model dan aset runtime pihak ketiga dari sumber repository/CDN yang dikonfigurasi.
-- Package `@ultralytics/yolo` diimpor dari `esm.sh`. Aset ONNX Runtime Web juga diunduh saat pertama kali digunakan dan dapat disimpan dalam cache browser. Koneksi internet diperlukan kecuali semua aset runtime dikonfigurasi dan di-host sendiri.
-- Host file ONNX di repository ini atau lokasi lain yang mendukung CORS. URL GitHub release asset tidak menyediakan header CORS yang diperlukan untuk pemuatan model dari browser.
-- Pertahankan path model dalam bentuk relatif (contoh: `models/yolo26n.onnx`). Ini berfungsi untuk GitHub Pages project site yang berada di bawah `/<repository>/`.
+- WebGPU bergantung pada browser, perangkat keras, dan driver. Jika tidak tersedia, aplikasi otomatis memakai WASM (CPU) dengan kecepatan yang lebih rendah.
+- Gambar dan frame kamera **tidak dikirim ke server**; inferensi berjalan di browser.
+- Browser tetap mengunduh model, ONNX Runtime Web (CDN), dan font Google Fonts, jadi koneksi internet diperlukan pada pemakaian pertama.
+- Performa bergantung pada perangkat, ukuran model, dan resolusi kamera.
 
 ## Pemecahan masalah
 
 | Masalah | Hal yang perlu diperiksa |
 |---|---|
-| Model gagal dimuat / `404` | Pastikan nama file `yolo26n.onnx`, berada di dalam folder `models/`, dan sudah di-push ke GitHub. Perhatikan huruf besar/kecil karena path GitHub Pages bersifat case-sensitive. |
-| Model berhasil dimuat lokal tetapi gagal di Pages | Pastikan `defaultModelPath` bersifat relatif dan file model ikut masuk ke repository yang di-deploy. |
-| Browser menyatakan kamera tidak tersedia | Buka situs menggunakan HTTPS atau `localhost`, izinkan akses kamera, dan periksa apakah kamera sedang dipakai aplikasi lain. |
-| WebGPU tidak tersedia | Ini normal pada beberapa browser/perangkat. Mode otomatis seharusnya menggunakan fallback CPU/WASM; performanya mungkin lebih rendah. |
-| Halaman kosong atau module gagal dimuat | Periksa browser developer console dan koneksi internet. Halaman memuat package inferensi dari `esm.sh`. |
-| Prediksi lambat | Coba YOLO26n, tutup tab browser yang berat, dan uji gambar yang lebih kecil atau perangkat dengan dukungan WebGPU. |
-| File ONNX kustom gagal dimuat | Pastikan file tersebut merupakan hasil ekspor Ultralytics ONNX yang kompatibel dan memuat metadata yang dibutuhkan package inferensi browser. |
+| Muncul pesan "Halaman dibuka lewat file://" | Buka lewat Live Server, `python -m http.server`, atau GitHub Pages. Browser memblokir pembacaan `best.onnx` dari `file://`. |
+| `best.onnx tidak ditemukan (HTTP 404)` | Pastikan file bernama `best.onnx` (huruf kecil), satu folder dengan `index.html`, dan sudah ter-push ke GitHub. |
+| `Bentuk output model tidak sesuai` | Ekspor ulang model dengan `end2end=False` dan 2 kelas agar output `[1, 6, N]`. |
+| Kamera tidak bisa dinyalakan | Gunakan HTTPS atau `localhost`, izinkan akses kamera, dan tutup aplikasi lain yang memakai kamera. |
+| WebGPU tidak tersedia | Normal pada sebagian perangkat; aplikasi memakai WASM/CPU. |
+| `ONNX Runtime Web tidak dapat dimuat` | Periksa koneksi internet; runtime dimuat dari jsDelivr dengan cadangan unpkg. |
+| Deteksi lambat | Gunakan model yang lebih kecil, tutup tab berat, atau pakai perangkat dengan WebGPU. |
+| Deteksi sering salah | Tambahkan data latih yang lebih beragam, periksa konsistensi label, lalu latih ulang. |
 
-## Ide latihan untuk siswa
+## Anggota kelompok
 
-1. Ubah confidence threshold default dan bandingkan perubahan jumlah deteksi.
-2. Uji gambar yang sama dengan dua ukuran model YOLO26 berbeda, lalu bandingkan latency dan kualitas deteksi.
-3. Latih model kustom, ekspor ke ONNX, kemudian muat melalui model picker.
-4. Kustomisasi antarmuka dan tambahkan nama proyek, deskripsi, serta atribusi.
-5. Kembangkan `updateDetections()` untuk menampilkan output khusus task seperti segmentation mask, pose keypoints, atau oriented bounding boxes.
+**Kelompok Gengster · XI RPL 2**
+
+| Nama | Peran |
+|---|---|
+| Rizki Jaelani | Anggota |
+| Rafa Hilmar | Anggota |
+| Alfiansyah | Anggota |
+| Abdul Rizki | Anggota |
+| Reyhan Dwi Adrian | Anggota |
 
 ## Lisensi dan komponen pihak ketiga
 
-Repository ini menggunakan lisensi **GNU Affero General Public License versi 3.0 (AGPL-3.0)**. Lihat file [`LICENSE`](./LICENSE) untuk teks lisensi lengkap.
+Proyek ini memakai ekosistem Ultralytics YOLO. Ultralytics menyatakan bahwa kode dan model terlatihnya ditawarkan dengan lisensi **AGPL-3.0** secara default, dengan lisensi Enterprise untuk kebutuhan yang berbeda. Tinjau ketentuan lisensi upstream dan pastikan proyek Anda dilisensikan serta didistribusikan sesuai ketentuan tersebut. Jika Anda menambahkan file `LICENSE` ke repository, sesuaikan dengan lisensi yang Anda pilih.
 
-Proyek ini menggunakan ekosistem Ultralytics YOLO. Ultralytics menyatakan bahwa kode YOLO dan model terlatihnya menggunakan AGPL-3.0 secara default, dengan lisensi Enterprise untuk kebutuhan yang memerlukan ketentuan berbeda. Saat menggunakan kode atau model Ultralytics, tinjau persyaratan lisensi upstream dan pastikan seluruh proyek dilisensikan serta didistribusikan sesuai ketentuan tersebut. Mirror ONNX yang di-host komunitas tidak otomatis mengubah lisensi asli model.
-
-Komponen dan layanan pihak ketiga tetap mengikuti lisensi dan ketentuannya masing-masing:
+Komponen dan layanan pihak ketiga mengikuti lisensi masing-masing:
 
 - [Lisensi Ultralytics](https://www.ultralytics.com/license)
-- [Package inferensi browser Ultralytics](https://github.com/ultralytics/inference/tree/main/web)
+- [ONNX Runtime](https://onnxruntime.ai/)
 - [ONNX](https://onnx.ai/)
-- [Google Fonts](https://fonts.google.com/) — Manrope dan DM Mono
+- [Google Fonts](https://fonts.google.com/) — Plus Jakarta Sans
 
-Dokumentasi ini disediakan untuk tujuan pendidikan dan bukan nasihat hukum. Jika Anda berencana menggunakan proyek ini dalam produk komersial atau closed-source, periksa lisensi yang relevan dan minta saran profesional bila diperlukan.
+Dokumentasi ini disediakan untuk tujuan pendidikan dan bukan nasihat hukum.
 
 ---
 
 <div align="center">
 
-**Dibuat untuk belajar, bereksperimen, dan membangun dengan computer vision.**
+**Dibuat untuk belajar, bereksperimen, dan menjaga lingkungan dengan teknologi AI.**
 
-[🇬🇧 Baca dalam Bahasa Inggris](#english) · [Kembali ke atas](#yolo26-studio)
+[🇬🇧 Baca dalam Bahasa Inggris](#english) · [Kembali ke atas](#top)
+
+</div>
+
+---
+
+<a id="english"></a>
+
+## 🇬🇧 English
+
+[🇮🇩 Baca dalam Bahasa Indonesia](#bahasa-indonesia) · [Back to top](#top)
+
+---
+
+## What is Organic and Inorganic Waste Detection?
+
+This website detects **organic waste** and **inorganic waste** in real time from a camera or a gallery photo. An **Ultralytics YOLO26** model (`best.onnx`) runs in the browser using **ONNX Runtime Web**, so images are never sent to a server. Results are shown as detection boxes, statistics, a waste-composition chart, and a results table.
+
+The project does not need a Python server, an API endpoint, or an inference backend. The browser downloads the model and runtime assets, then processes camera frames or images locally.
+
+> **Made by Kelompok Gengster · XI RPL 2** as a school project themed *Eco Technology / Green AI*.
+
+## Technology stack
+
+| Technology | What it does in this project |
+|---|---|
+| [Ultralytics YOLO26](https://docs.ultralytics.com/models/yolo26/) | Object-detection model used to recognize waste |
+| [ONNX](https://onnx.ai/) | Model format (`best.onnx`) loaded in the browser |
+| [ONNX Runtime Web](https://onnxruntime.ai/) | Runs the model in the browser (loaded from the jsDelivr CDN, with unpkg as a fallback) |
+| WebGPU | Hardware acceleration when supported by the browser and device |
+| WebAssembly (WASM) / CPU | Fallback when WebGPU is unavailable |
+| HTML, CSS, JavaScript (vanilla) | App structure, styling, and logic without a framework |
+| GitHub Pages | Static hosting |
+
+## Features
+
+| Feature | Description |
+|---|---|
+| Live camera detection | Runs detection on the front-camera stream, with a **LIVE** indicator |
+| Gallery detection | Pick an image from your device or drag and drop it onto the preview area |
+| Confidence threshold | Slider for the minimum confidence; for images, results update without re-running the model |
+| Detection boxes | Bounding boxes, class names, and confidence scores (green = organic, orange = inorganic) |
+| Statistics | Total detections, organic/inorganic counts, average confidence, and a composition chart |
+| Performance metrics | Inference time (ms), camera speed (FPS), and source size |
+| Results table | Sorted by highest confidence, with model class and box size |
+| **Two languages (ID / ENG)** | Button at the top left of the navbar; all text changes and the choice is saved in `localStorage` (default: Indonesian) |
+| **Dark / light theme** | Button at the right of the navbar; the choice is saved and initially follows the device setting |
+| Responsive interface | Adapts to laptops, tablets, and phones; sticky navbar |
+
+## Model contract
+
+The app loads `best.onnx` with the following requirements. Any other model must follow the same format.
+
+| Item | Value |
+|---|---|
+| Input | `images` · `float32` · `[1, 3, 640, 640]` · RGB, 0–1, NCHW, letterbox (padding 114) |
+| Output | `output0` · `float32` · `[1, 6, 8400]` (4 box values `cx, cy, w, h` + 2 class scores) |
+| NMS | Not included in the model; done in `app.js` (IoU 0.45) |
+| Classes | `0 = anorganic`, `1 = organic` (the order **must not** change) |
+
+---
+
+## Getting started
+
+### 1. Prepare the files
+
+Place these files in **one folder**:
+
+```text
+.
+├── index.html      # Application markup
+├── style.css       # Styling, responsive layout, dark/light theme
+├── app.js          # Language, theme, YOLO26 + ONNX Runtime Web detection
+├── best.onnx       # Waste-detection model
+└── README.md       # Documentation (Indonesian + English)
+```
+
+> **Model size note:** `best.onnx` is large. Upload it with Git or GitHub Desktop (100 MB limit per file). If you upload through the GitHub web interface (25 MB limit per file), split the model into `best-part1.bin`, `best-part2.bin`, and so on. `app.js` automatically joins them again if `best.onnx` is not found.
+
+### 2. Run locally
+
+Camera access and model loading need **`localhost` or HTTPS**. Do not open `index.html` directly through `file://`.
+
+With Python:
+
+```bash
+python -m http.server 8000
+```
+
+Then open <http://localhost:8000>.
+
+Or use the **Live Server** extension in VS Code: right-click `index.html` → **Open with Live Server**.
+
+### 3. Publish with GitHub Pages
+
+1. Create a GitHub repository and upload `index.html`, `style.css`, `app.js`, and the model (`best.onnx` or the `best-partN.bin` pieces).
+2. Open **Settings → Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**, then branch **main** and folder **/ (root)**.
+4. Wait for the deployment to finish, then open:
+
+```text
+https://<your-username>.github.io/<your-repository>/
+```
+
+File names are **case-sensitive** on GitHub Pages: use all lowercase (`best.onnx`).
+
+---
+
+## How to use
+
+1. Wait until the model status changes to **Ready**.
+2. Press **Turn On Camera** and allow camera access, or press **Choose from Gallery** (you can also drag an image onto the preview area).
+3. Adjust the **Confidence threshold** if needed.
+4. Review the detection boxes on the image, the numbers in **Statistics**, and the list in **Detection Results**.
+5. Press **Turn Off Camera** or **Clear** to stop or reset the view.
+6. Switch the language with the **ID / ENG** button and the theme with the moon/sun button in the navbar.
+
+## Customization
+
+The main settings are near the top of `app.js`:
+
+```js
+const CONFIG = Object.freeze({
+  modelUrl: "./best.onnx",
+  inputSize: 640,
+  defaultConfidence: 0.25,
+  iouThreshold: 0.45,
+  classes: [
+    { id: 0, modelName: "anorganic", label: "Anorganik", group: "inorganic", color: "#ea580c" },
+    { id: 1, modelName: "organic",   label: "Organik",   group: "organic",   color: "#16a34a" },
+  ],
+});
+```
+
+| You want to change… | Start here |
+|---|---|
+| Model location or filename | `CONFIG.modelUrl` in `app.js` |
+| Initial confidence and overlap (IoU) limit | `CONFIG.defaultConfidence` and `CONFIG.iouThreshold` |
+| Class names and colors | `CONFIG.classes` (do not change the `id` order) |
+| English translations | the `EN` dictionary near the start of `app.js` |
+| Colors, spacing, and layout | `style.css` (dark-theme color variables are at the end of the file) |
+| Page text and member names | `index.html` |
+
+## Training or replacing the model
+
+Accuracy depends on the quality and amount of training data. Use a labeled **2-class** dataset with the order `0 = anorganic`, `1 = organic`, then export with `end2end=False` so the output has the shape `[1, 6, 8400]`:
+
+```python
+from ultralytics import YOLO
+
+model = YOLO("runs/sampah/weights/best.pt")
+model.export(format="onnx", imgsz=640, end2end=False, nms=False, dynamic=False, simplify=True)
+```
+
+Replace the old `best.onnx` with the exported file. No code changes are needed as long as the format in [Model contract](#model-contract) is met. A complete example training script is available as `latih_best_onnx.py` (optional).
+
+## Notes on browser support, privacy, and performance
+
+- Use a modern browser (Chrome, Edge, or similar).
+- Camera access requires user permission and a secure context (`https://` or `http://localhost`).
+- WebGPU depends on the browser, hardware, and drivers. If it is unavailable, the app automatically uses WASM (CPU) at a lower speed.
+- Images and camera frames are **not sent to a server**; inference runs in the browser.
+- The browser still downloads the model, ONNX Runtime Web (CDN), and Google Fonts, so an internet connection is needed on first use.
+- Performance depends on the device, model size, and camera resolution.
+
+## Troubleshooting
+
+| Problem | Things to check |
+|---|---|
+| "The page was opened via file://" message | Open it through Live Server, `python -m http.server`, or GitHub Pages. The browser blocks reading `best.onnx` from `file://`. |
+| `best.onnx not found (HTTP 404)` | Make sure the file is named `best.onnx` (lowercase), sits in the same folder as `index.html`, and has been pushed to GitHub. |
+| `Model output shape does not match` | Re-export the model with `end2end=False` and 2 classes so the output is `[1, 6, N]`. |
+| The camera cannot be turned on | Use HTTPS or `localhost`, allow camera permission, and close other apps using the camera. |
+| WebGPU is unavailable | Normal on some devices; the app uses WASM/CPU. |
+| `ONNX Runtime Web could not be loaded` | Check your internet connection; the runtime loads from jsDelivr with unpkg as a fallback. |
+| Detection is slow | Use a smaller model, close heavy tabs, or use a device with WebGPU. |
+| Detections are often wrong | Add more varied training data, check label consistency, then retrain. |
+
+## Team members
+
+**Kelompok Gengster · XI RPL 2**
+
+| Name | Role |
+|---|---|
+| Rizki Jaelani | Member |
+| Rafa Hilmar | Member |
+| Alfiansyah | Member |
+| Abdul Rizki | Member |
+| Reyhan Dwi Adrian | Member |
+
+## License and third-party components
+
+This project uses the Ultralytics YOLO ecosystem. Ultralytics states that its code and trained models are offered under **AGPL-3.0** by default, with an Enterprise license for use cases that need different terms. Review the upstream licensing requirements and make sure your project is licensed and distributed accordingly. If you add a `LICENSE` file to the repository, make it match the license you choose.
+
+Third-party components and services keep their own licenses:
+
+- [Ultralytics licensing](https://www.ultralytics.com/license)
+- [ONNX Runtime](https://onnxruntime.ai/)
+- [ONNX](https://onnx.ai/)
+- [Google Fonts](https://fonts.google.com/) — Plus Jakarta Sans
+
+This documentation is provided for educational purposes and is not legal advice.
+
+---
+
+<div align="center">
+
+**Made for learning, experimenting, and protecting the environment with AI.**
+
+[🇮🇩 Baca dalam Bahasa Indonesia](#bahasa-indonesia) · [Back to top](#top)
 
 </div>
